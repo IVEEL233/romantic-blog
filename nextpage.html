@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Дараагийн хуудас</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+    
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply m-0 p-0 overflow-hidden bg-black text-white antialiased;
+            }
+        }
+
+        /* Material symbols-д зориулсан дүүргэлт */
+        .fill-1 {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+
+        /* Background */
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: url('https://images.unsplash.com/photo-1518893063132-36e46dbe2428?q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.4) contrast(1.1);
+        }
+
+        /* Heart rain */
+        .heart-rain-container {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.9; }
+            85% { opacity: 0.9; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .heart-particle {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.95);
+            text-shadow: 0 0 12px rgba(255, 105, 180, 0.9);
+            animation: fall linear infinite;
+        }
+
+        .text-glow {
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.7);
+        }
+
+        /* Poem styling */
+        .poem-container {
+            column-count: 2;      /* 2 багана */
+            column-gap: 5rem;     /* багана хоорондын зай */
+            font-size: 2.2rem;
+            line-height: 3.5rem;
+            font-family: 'Great Vibes', cursive;
+            color: #ffe6f0;
+            text-shadow: 0 0 10px rgba(255, 182, 193, 0.7);
+        }
+
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen relative">
+
+    <!-- Background -->
+    <div class="background-container"></div>
+
+    <!-- Heart rain -->
+    <div class="heart-rain-container">
+        <span class="heart-particle material-symbols-outlined fill-1" style="left: 10%; font-size: 24px; animation-duration: 7s;">favorite</span>
+        <span class="heart-particle material-symbols-outlined fill-1" style="left: 30%; font-size: 18px; animation-duration: 10s; animation-delay: 2s;">favorite</span>
+        <span class="heart-particle material-symbols-outlined fill-1" style="left: 50%; font-size: 30px; animation-duration: 8s; animation-delay: 1s;">favorite</span>
+        <span class="heart-particle material-symbols-outlined fill-1" style="left: 70%; font-size: 22px; animation-duration: 12s; animation-delay: 3s;">favorite</span>
+        <span class="heart-particle material-symbols-outlined fill-1" style="left: 90%; font-size: 26px; animation-duration: 9s; animation-delay: 0.5s;">favorite</span>
+    </div>
+
+    <!-- Poem -->
+    <div class="poem-container" style="
+        font-family: 'Great Vibes', cursive; 
+        color: #ffe6f0; 
+        text-shadow: 0 0 10px rgba(255, 182, 193, 0.7); 
+        column-count: 2; 
+        column-gap: 3rem; 
+        font-size: 2.1rem;   /* фонтын хэмжээ */
+        line-height: 3.3rem; /* мөр хоорондын зай */
+    ">
+        Хайртай гэдэг үгийг би<br>
+        Хүлээлт гэж ойлгосон<br>
+        Би чамайг хүлээсэн...<br>
+        Хүлээх хүлээхдээ...<br>
+        Хүн чулуу мэт нарны гэрлийг нулимсаараа хэмжин хүлээсэн<br>
+        Хүлээх хүлээхдээ...<br>
+        Хөх тэнгэрийн өнгийг гундуулж<br>
+        Хүн нуурын усыг ширгээж хүлээсэн<br>
+        Хүлээх хүлээхдээ...<br>
+        Өдөр шөнийг эд эсээрээ мэдэрч<br>
+        Өнчин сар шаргал нарыг нүдээрээ манаж хүлээсэн<br>
+        Хүлээлт гэдэг үгийг би хайр гэж ойлгосон<br>
+        Би чамайг хайрласан<br>
+        Хайрлах хайрлахдаа<br>
+        Хаврын шувуудын бараанаас зүсээ бууруулж<br>
+        Харзны хүйтэнд зүрхээ дүрж хайрласан<br>
+        Хайрлах хайрлахдаа<br>
+        Энгэрт минь байгаа бүх л зүйлээ<br>
+        Элсний ширхэг болгоод гараасаа асгаж хайрласан<br>
+        Би<br>
+        Цэцэг мэт дэлгэрээд намрын өвс мэт хагдарахад<br>
+        Чи<br>
+        Эрвээхэй мэт орхин нисээд сэтгэл дотор минь шарх болоод нуугдчихсан<br>
+        Хайртай гэдэг үгийг би<br>
+        Хүлээлт гэж ойлгосон<br>
+        Би хүлээсэн<br>
+        Хүлээлт гэдэг үгийг би<br>
+        Хайр гэж ойлгосон<br>
+        Би чамайг хайрласан
+    </div>
+    <section class="fixed bottom-10 z-30 w-[90%] max-w-md">
+        <div class="glass-morphism px-6 py-4 rounded-3xl flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-pink-500/20 flex items-center justify-center border border-white/20">
+                    <span class="material-symbols-outlined text-white text-sm">music_note</span>
+                </div>
+                <div>
+                    <h3 class="sans-font text-xs font-medium">nadaas chi holdoo yu</h3>
+                    <p class="sans-font text-[9px] opacity-60 uppercase">168 ft Xomboo</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <span id="prevBtn" class="material-symbols-outlined cursor-pointer opacity-70 hover:opacity-100">skip_previous</span>
+                <span id="playBtn" class="material-symbols-outlined cursor-pointer text-4xl fill-1">play_circle</span>
+                <span id="nextBtn" class="material-symbols-outlined cursor-pointer opacity-70 hover:opacity-100">skip_next</span>
+
+            </div>
+        </div>
+    </section>
+
+<span id="backBtn" class="material-symbols-outlined cursor-pointer fixed top-4 left-4 z-50 glass-morphism p-2 rounded-full text-white text-3xl hover:opacity-90">
+    arrow_back
+</span>
+<audio id="player" src="168.mp3"></audio>
+<script>
+<!-- Буцах товч -->
+const backBtn = document.getElementById("backBtn");
+
+backBtn.addEventListener("click", () => {
+    window.history.back();
+});
+const audio = document.getElementById("player");
+const playBtn = document.getElementById("playBtn");
+const nextBtn = document.getElementById("nextBtn");
+const prevBtn = document.getElementById("prevBtn");
+
+// Play / Pause
+playBtn.addEventListener("click", () => {
+    if (audio.paused) {
+        audio.play();
+        playBtn.textContent = "pause_circle";
+    } else {
+        audio.pause();
+        playBtn.textContent = "play_circle";
+    }
+});
+
+// Skip next -> дахин эхнээс тоглуулах
+nextBtn.addEventListener("click", () => {
+    audio.currentTime = 0;
+    audio.play();
+    playBtn.textContent = "pause_circle";
+});
+
+// Skip previous -> дахин эхнээс тоглуулах
+prevBtn.addEventListener("click", () => {
+    audio.currentTime = 0;
+    audio.play();
+    playBtn.textContent = "pause_circle";
+});
+</script>
+<script>
+// Вэбийн идэвхтэй хугацаа (жишээ: 3 өдөр)
+const expireDate = new Date("2026-02-17T23:59:59"); // YYYY-MM-DDThh:mm:ss
+
+const now = new Date();
+
+if(now > expireDate){
+    // Хугацаа дууссан бол өөр текст гаргах
+    document.body.innerHTML = `
+        <div style="display:flex; justify-content:center; align-items:center; height:100vh; background:black; color:white; text-align:center; font-size:2rem;">
+            Уучлаарай, энэ сайт хугацаа дууссан байна.
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
